@@ -37,7 +37,7 @@ function restoreUrlDataFromOAuthState() {
     const encodedSearch = state.substring(separator + 1);
 
     // Verify the original authorization request.
-    const expectedNonce = sessionStorage.getItem("oauth_state");
+    const expectedNonce = localStorage.getItem("oauth_state");
 
     if (!expectedNonce || nonce !== expectedNonce) {
         return;
@@ -152,7 +152,7 @@ function authorizeTwitch() {
     // Generate a unique authentication nonce.
     const nonce = crypto.randomUUID();
 
-    sessionStorage.setItem("oauth_state", nonce);
+    localStorage.setItem("oauth_state", nonce);
 
     // Preserve the original URL query parameters.
     const encodedSearch = btoa(
@@ -521,14 +521,14 @@ async function initialize() {
         const receivedState = getStateFromURL();
 
         if (receivedState) {
-            const expectedState = sessionStorage.getItem("oauth_state");
+            const expectedState = localStorage.getItem("oauth_state");
             const receivedNonce = receivedState.split(".")[0];
 
             if (!expectedState || !receivedNonce || receivedNonce !== expectedState) {
                 throw new Error("OAuth state verification failed.");
             }
 
-            sessionStorage.removeItem("oauth_state");
+            localStorage.removeItem("oauth_state");
 
             const cleanUrl = new URL(window.location.href);
             cleanUrl.hash = `access_token=${accessToken}`;
