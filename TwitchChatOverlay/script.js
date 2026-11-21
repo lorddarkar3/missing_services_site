@@ -505,46 +505,35 @@ function updateStatus(text) {
 ========================================= */
 
 async function initialize() {
-    loginButton.addEventListener(
-        "click",
-        authorizeTwitch
-    );
+    loginButton.addEventListener("click", authorizeTwitch);
 
     accessToken = getTokenFromURL();
 
     if (!accessToken) {
         loginScreen.classList.remove("hidden");
         chatScreen.classList.add("hidden");
-
         return;
     }
 
     try {
         updateStatus("Validating Twitch credentials...");
 
-        // Verify OAuth state.
-        const expectedState =
-            sessionStorage.getItem("oauth_state");
-
         const receivedState = getStateFromURL();
 
-        const receivedNonce = receivedState
-            ? receivedState.split(".")[0]
-            : null;
+        if (receivedState) {
+            const expectedState = sessionStorage.getItem("oauth_state");
+            const receivedNonce = receivedState.split(".")[0];
 
-        if (
-            !expectedState ||
-            !receivedNonce ||
-            receivedNonce !== expectedState
-        ) {
+            if (!expectedState || !receivedNonce || receivedNonce !== expectedState) {
+                throw new Error("OAuth state verification failed.");
+            }
 
-            throw new Error("OAuth state verification failed.");
+            sessionStorage.removeItem("oauth_state");
 
+            const cleanUrl = new URL(window.location.href);
+            cleanUrl.hash = `access_token=${accessToken}`;
+            history.replaceState(null, "", cleanUrl.toString());
         }
-
-        // Authentication state has been verified.
-        sessionStorage.removeItem("oauth_state");
-
         
         twitchUser = await validateToken(accessToken);
 
