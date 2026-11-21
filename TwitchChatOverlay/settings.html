@@ -1,0 +1,214 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Twitch Chat Overlay Settings</title>
+
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="settings.css">
+
+    <script src="chat-config.js"></script>
+</head>
+<body class="settings-page">
+
+    <header class="settings-header">
+        <div>
+            <h1>Twitch Chat Overlay</h1>
+            <p>Customize your chat appearance and generate an OBS overlay URL.</p>
+        </div>
+        <a href="index.html" target="_blank">Open Overlay</a>
+    </header>
+
+    <main class="settings-layout">
+
+        <section class="settings-panel">
+
+            <h2>Channel</h2>
+
+            <label>
+                Twitch channel
+                <input id="channel" type="text" placeholder="Your Twitch channel">
+                <small>The channel whose chat you want to display.</small>
+            </label>
+
+            <label>
+                Authorized overlay URL
+                <input id="authorized-url" type="url"
+                    placeholder="Paste an existing authorized overlay URL (optional)">
+                <small>
+                    Paste your authorized overlay URL here to preserve its Twitch token when generating new URLs.
+                    <br>If you don't already have one, click "Open Overlay" in the top right to start the generation process.
+                    <br>Copy the URL once authenticated.
+                </small>
+            </label>
+
+            <hr>
+
+            <h2>Typography</h2>
+
+            <div class="setting-grid">
+                <label>
+                    Message font
+                    <select id="fontFamily">
+                        <option>Love Ya Like A Sister</option>
+                        <option>Fredoka One</option>
+                        <option>Arial</option>
+                        <option>Georgia</option>
+                        <option>Comic Sans MS</option>
+                    </select>
+                </label>
+
+                <label>
+                    Username font
+                    <select id="nameFont">
+                        <option>Love Ya Like A Sister</option>
+                        <option>Fredoka One</option>
+                        <option>Arial</option>
+                        <option>Georgia</option>
+                        <option>Comic Sans MS</option>
+                    </select>
+                </label>
+
+                <label>
+                    Message size
+                    <input id="fontSize" type="number" min="8" max="150">
+                </label>
+
+                <label>
+                    Username size
+                    <input id="nameSize" type="number" min="8" max="150">
+                </label>
+
+                <label>
+                    Message color
+                    <input id="fontColor" type="color">
+                </label>
+
+                <label>
+                    Username color
+                    <input id="nameColor" type="color">
+                </label>
+
+                <label>
+                    <p>Force Username Color:<input id = "forceNameColor" type="checkbox"></p>
+                    <small>Whether to force your specified color or to use each users custom color.</small>
+                </label>
+            </div>
+
+            <hr>
+
+            <h2>Outline</h2>
+
+            <div class="setting-grid">
+                <label>
+                    Outline color
+                    <input id="outlineColor" type="color">
+                </label>
+
+                <label>
+                    Outline thickness
+                    <input id="outlineSize" type="number" min="0" max="15">
+                </label>
+            </div>
+
+            <hr>
+
+            <h2>Layout</h2>
+
+            <div class="setting-grid">
+                <label>
+                    Spacing between messages
+                    <input id="rowGap" type="number" min="0" max="200">
+                </label>
+
+                <label>
+                    Text alignment
+                    <select id="alignment">
+                        <option value="left">Left</option>
+                        <option value="center">Center</option>
+                        <option value="right">Right</option>
+                    </select>
+                </label>
+
+                <label>
+                    Message visibility (seconds)
+                    <input id="duration" type="number" min="1" max="300">
+                </label>
+
+                <label>
+                    Animation duration (ms)
+                    <input id="animation" type="number" min="0" max="3000">
+                </label>
+            </div>
+
+            <hr>
+
+            <h2>Display options</h2>
+
+            <label class="toggle-setting">
+                <input id="showBadges" type="checkbox">
+                Display Twitch badges
+            </label>
+
+            <label class="toggle-setting">
+                <input id="showEmotes" type="checkbox">
+                Display Twitch emotes
+            </label>
+
+            <hr>
+
+            <h2>Overlay URL</h2>
+
+            <div class="url-output">
+                <textarea id="generated-url" readonly
+                    placeholder="Your configured overlay URL will appear here"></textarea>
+
+                <div class="url-actions">
+                    <button id="generate-button">Generate URL</button>
+                    <button id="copy-button" class="secondary">Copy URL</button>
+                    <button id="open-button" class="secondary">Open Overlay</button>
+                </div>
+
+                <p id="url-status" aria-live="polite"></p>
+            </div>
+
+        </section>
+
+        <section class="preview-panel">
+
+            <div class="preview-heading">
+                <div>
+                    <h2>Live Preview</h2>
+                    <p>Changes appear here immediately.</p>
+                </div>
+
+                <button id="animate-button" class="secondary">
+                    Replay animation
+                </button>
+            </div>
+
+            <div class="preview-toolbar">
+                <label class="toggle-setting">
+                    <input id="transparent-preview" type="checkbox" checked>
+                    Transparent background
+                </label>
+            </div>
+
+            <div id="preview-stage">
+                <div id="preview-chat-container"></div>
+            </div>
+
+            <p class="preview-note">
+                Preview messages are examples. Twitch authentication is not required
+                to customize the appearance.
+            </p>
+
+        </section>
+
+    </main>
+
+    <script src="settings.js"></script>
+</body>
+</html>

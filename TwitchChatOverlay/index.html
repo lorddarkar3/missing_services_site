@@ -1,0 +1,37 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Twitch Chat Overlay</title>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- Authentication screen -->
+    <div id="login-screen">
+        <div class="login-panel">
+            <h1>Twitch Chat</h1>
+            <p id="login-status">
+                Connect your Twitch account to display chat.
+            </p>
+
+            <button id="login-button">
+                Authorize with Twitch
+            </button>
+        </div>
+    </div>
+
+    <!-- Chat display -->
+    <div id="chat-screen" class="hidden">
+        <div id="chat-container"></div>
+    </div>
+
+    <script src="chat-config.js"></script>
+    <script src="script.js"></script>
+    
+</body>
+</html>
