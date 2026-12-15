@@ -16,7 +16,9 @@
         alignment: "left",
         showBadges: true,
         showEmotes: true,
-        channel: ""
+        channel: "",
+        blockedUsers: "",
+        hideBots: false,
     };
 
     function read(search = window.location.search) {

@@ -90,6 +90,12 @@ CONFIG.ANIMATION_DURATION = overlaySettings.animation;
 CONFIG.FORCENAMECOLOR = overlaySettings.forceNameColor
 CONFIG.SHOW_BADGES = overlaySettings.showBadges;
 CONFIG.SHOW_EMOTES = overlaySettings.showEmotes;
+CONFIG.BLOCKED_USERS = (overlaySettings.blockedUsers || "")
+    .split(",")
+    .map(user => user.trim().replace(/^@/, "").toLowerCase())
+    .filter(Boolean);
+
+CONFIG.HIDE_BOTS = overlaySettings.hideBots === true;
 CONFIG.CHANNEL = overlaySettings.channel;
 
 const SCOPES = [
@@ -407,10 +413,61 @@ function reconnectEventSub(url) {
 
 
 /* =========================================
+   CHAT FILTERING
+========================================= */
+
+// Recognized Twitch chatbot accounts.
+const BOT_USERS = new Set([
+    "nightbot",
+    "streamelements",
+    "streamlabs",
+    "moobot",
+    "fossabot",
+    "wizebot",
+    "botrix",
+    "sery_bot",
+    "soundalerts",
+    "commanderroot",
+    "mixitup",
+    "mixitupbot",
+    "natsukifomega"
+]);
+
+function shouldHideChatter(data) {
+
+    const username = (
+        data.chatter_user_login ||
+        data.chatter_user_name ||
+        ""
+    ).toLowerCase();
+
+    // Explicitly blocked users.
+    if (CONFIG.BLOCKED_USERS.includes(username)) {
+        return true;
+    }
+
+    // Recognized bots.
+    if (
+        CONFIG.HIDE_BOTS &&
+        BOT_USERS.has(username)
+    ) {
+        return true;
+    }
+
+    return false;
+}
+
+/* =========================================
    CHAT RENDERING
 ========================================= */
 
 function handleChatMessage(data) {
+
+    // Ignore messages from filtered accounts.
+    if (shouldHideChatter(data)) {
+        return;
+    }
+
     addMessage(
         data.chatter_user_name,
         data.color,
