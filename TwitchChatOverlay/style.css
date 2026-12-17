@@ -1,12 +1,15 @@
-
 @import url('https://fonts.googleapis.com/css2?family=Love+Ya+Like+A+Sister&family=Fredoka+One&display=swap');
 
+/*
+    For custom CSS readers: You can't override these properties.
+    Use the configurations from the settings page or create your own.
+*/
 :root {
     --main-font-family: 'Love Ya Like A Sister', cursive;
     --name-font-family: 'Love Ya Like A Sister', cursive;
 
-    --main-font-size: 60px;
-    --name-font-size: 65px;
+    --main-font-size: 20px;
+    --name-font-size: 25px;
 
     --font-color: #ffffff;
     --name-font-color: #ffffff;
@@ -22,6 +25,23 @@
 
     --text-align: left;
     --chat-align: flex-start;
+}
+/*
+    END OF CONFIGURATION PROPERTIES
+    You can modify EVERYTHING below!
+*/
+
+/*Do not modify syntax or inherits!*/
+@property --latest-user-color {
+    syntax: "<color>";
+    inherits: true;
+    initial-value: #a8102c;
+}
+
+@property --user-color {
+    syntax: "<color>";
+    inherits: true;
+    initial-value: #a8102c;
 }
 
 * {

@@ -1,0 +1,86 @@
+/*
+    Stylized ticket messages.
+    Overwrites the font setting; Remove the "Space Grotesk" and "Inter" references if you wish to use another font.
+    Also remove the @import line. (Or replace it if you know what you're doing)
+*/
+
+@import url('https://fonts.googleapis.com/css2?family=Space+Grotesk&family=Inter&display=swap');
+
+#chat-container {
+    padding: 20px 24px;
+}
+
+.chat-message {
+    position: relative;
+    max-width: 84%;
+    padding: 12px 18px 12px 22px;
+    background: rgba(24, 24, 34, 0.92);
+    border: 1.5px dashed rgba(253, 230, 138, 0.45);
+    border-left: 8px solid #f59e0b;
+    border-radius: 6px 12px 12px 6px;
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.35);
+}
+
+.username {
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    font-size: 0.88em;
+    padding-bottom: 4px;
+    margin-bottom: 6px;
+    border-bottom: 1px dashed rgba(255, 255, 255, 0.18);
+    width: 100%;
+    font-family: "Space Grotesk", var(--name-font-family);
+}
+
+.message-content {
+    font-weight: 400;
+    font-family: "Inter", var(--main-font-family);
+}
+
+.badges {
+    gap: 4px;
+    margin-right: 6px;
+}
+
+.badge {
+    width: 0.85em;
+    height: 0.85em;
+}
+
+.chat-emote {
+    height: 1.35em;
+    max-width: 3.2em;
+    margin: 0 3px;
+}
+
+.chat-message.system-message {
+    border-left-color: #b58aff;
+    border-color: rgba(181, 138, 255, 0.55);
+}
+
+.chat-message.system-message .username {
+    color: #d8b4fe;
+}
+
+@keyframes message-in {
+    from {
+        opacity: 0;
+        transform: translateX(-28px) rotate(-0.8deg);
+    }
+    to {
+        opacity: 1;
+        transform: translateX(0) rotate(0);
+    }
+}
+
+@keyframes message-out {
+    from {
+        opacity: 1;
+        transform: translateX(0);
+    }
+    to {
+        opacity: 0;
+        transform: translateX(28px);
+    }
+}

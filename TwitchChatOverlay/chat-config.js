@@ -1,8 +1,8 @@
 
 (() => {
     const defaults = {
-        fontSize: 60,
-        nameSize: 65,
+        fontSize: 20,
+        nameSize: 25,
         fontFamily: "Love Ya Like A Sister",
         nameFont: "Love Ya Like A Sister",
         fontColor: "#ffffff",

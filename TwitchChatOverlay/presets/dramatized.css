@@ -1,0 +1,135 @@
+/*
+    Designed to showcase the power of CSS!
+    Overwrites the font setting; Remove the "Cormorant Garamond" and "Cinzel" references if you wish to use another font.
+    Also remove the @import line. (Or replace it if you know what you're doing)
+*/
+
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond&family=Cinzel&display=swap');
+
+#chat-container {
+    padding: 28px 36px;
+    background: radial-gradient(
+        circle at 15% 85%,
+        color-mix(in srgb, var(--latest-user-color) 28%, transparent),
+        transparent 58%
+    );
+    transition: background 0.9s ease, --latest-user-color 0.9s ease;
+    perspective: 900px;
+}
+
+.chat-message {
+    position: relative;
+    max-width: 100%;
+    padding: 40px 26px 18px 24px;
+    background: linear-gradient(
+        135deg,
+        rgba(22, 8, 16, 0.95) 0%,
+        color-mix(in srgb, var(--user-color) 24%, #18070e) 65%,
+        color-mix(in srgb, var(--user-color) 38%, #12050b) 100%
+    );
+    border: 2px solid color-mix(in srgb, var(--user-color) 55%, #fff6d6);
+    border-left: 7px solid var(--user-color);
+    border-radius: 4px 24px 24px 4px;
+    box-shadow:
+        0 10px 30px rgba(0, 0, 0, 0.65),
+        0 0 24px color-mix(in srgb, var(--user-color) 35%, transparent),
+        inset 0 1px 0 rgba(255, 236, 179, 0.35);
+    transform-origin: left center;
+}
+
+.username {
+    display: inline-block;
+    max-width: 100%;
+    margin: -24px 0 6px -7px;
+    padding: 4px 18px 4px 14px;
+    color: var(--name-font-color);
+    background: linear-gradient(
+        90deg,
+        var(--user-color) 0%,
+        color-mix(in srgb, var(--user-color) 55%, #12050b) 72%,
+        #12050b 100%
+    );
+    border: 1.5px solid color-mix(in srgb, var(--user-color) 35%, #fff6d6);
+    border-radius: 2px 14px 14px 2px;
+    white-space: normal;
+    overflow-wrap: anywhere;
+    letter-spacing: 0.14em;
+    font-weight: 800;
+    text-shadow: 0 2px 8px rgba(0, 0, 0, 0.85);
+    box-shadow: 0 4px 14px color-mix(in srgb, var(--user-color) 45%, transparent);
+    font-family: "Cinzel", var(--name-font-family);
+}
+
+.message-content {
+    display: block;
+    color: var(--font-color);
+    font-style: italic;
+    font-weight: 600;
+    letter-spacing: 0.02em;
+    text-shadow: 0 2px 10px rgba(0, 0, 0, 0.9);
+    font-family: "Cormorant Garamond", var(--main-font-family);
+}
+
+.message-content::first-letter {
+    float: left;
+    font-family: "Cinzel", var(--main-font-family);
+    font-style: normal;
+    font-size: 2.15em;
+    line-height: 0.88;
+    color: color-mix(in srgb, var(--user-color) 45%, #ffd56b);
+    padding: 6px 8px 2px 2px;
+    margin-right: 4px;
+    text-shadow: 0 0 12px color-mix(in srgb, var(--user-color) 55%, transparent);
+}
+
+.badges {
+    display: contents;
+}
+
+.badge {
+    display: inline-block;
+    width: 0.9em;
+    height: 0.9em;
+    margin: 0 0.18em;
+    vertical-align: -0.1em;
+    letter-spacing: normal;
+    filter: drop-shadow(0 0 5px color-mix(in srgb, var(--user-color) 70%, #ffffff));
+}
+
+.chat-emote {
+    height: 1.75em;
+    max-width: 4em;
+    margin: 0 6px;
+    transform: rotate(-4deg) scale(1.08);
+    filter: drop-shadow(0 4px 10px rgba(0, 0, 0, 0.7));
+}
+
+.chat-message.system-message {
+    --name-font-color: #b58aff;
+}
+
+@keyframes message-in {
+    0% {
+        opacity: 0;
+        transform: translateX(-70px) rotateY(28deg) skewX(-6deg) scale(0.9);
+    }
+    65% {
+        opacity: 1;
+        transform: translateX(8px) rotateY(-4deg) skewX(1deg) scale(1.02);
+    }
+    100% {
+        opacity: 1;
+        transform: translateX(0) rotateY(0deg) skewX(0deg) scale(1);
+    }
+}
+
+@keyframes message-out {
+    0% {
+        opacity: 1;
+        transform: translateX(0) scale(1);
+    }
+    100% {
+        opacity: 0;
+        transform: translateX(45px) rotateZ(2deg) scale(0.92);
+    }
+}

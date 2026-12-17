@@ -87,6 +87,7 @@ CONFIG.MESSAGE_DURATION = overlaySettings.duration * 1000;
 CONFIG.ANIMATION_DURATION = overlaySettings.animation;
 
 CONFIG.FORCENAMECOLOR = overlaySettings.forceNameColor
+CONFIG.NAMECOLOR = overlaySettings.nameColor
 CONFIG.SHOW_BADGES = overlaySettings.showBadges;
 CONFIG.SHOW_EMOTES = overlaySettings.showEmotes;
 CONFIG.BLOCKED_USERS = (overlaySettings.blockedUsers || "")
@@ -501,6 +502,14 @@ function addMessage(
     if (!CONFIG.FORCENAMECOLOR) {
         name.style.color = color
     }
+    else
+    {
+        color = CONFIG.NAMECOLOR;
+    }
+
+    document.documentElement.style.setProperty("--latest-user-color", color);
+    element.style.setProperty("--user-color", color);
+    
 
     // Badges
     if (CONFIG.SHOW_BADGES) {

@@ -76,7 +76,7 @@ body.settings-page {
     margin: 0 0 18px;
 }
 
-.settings-panel hr {
+hr {
     border: 0;
     border-top: 1px solid #303039;
     margin: 24px 0;
@@ -208,66 +208,6 @@ body.settings-page {
     background: #15151c;
 }
 
-#preview-chat-container {
-    width: 100%;
-    height: 100%;
-    min-height: inherit;
-    display: flex;
-    flex-direction: column;
-    justify-content: flex-end;
-    align-items: flex-start;
-    padding: 20px;
-    gap: var(--row-gap);
-}
-
-#preview-chat-container .chat-message {
-    flex-shrink: 0;
-}
-
-#preview-chat-container .badge-preview {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    width: 1.2em;
-    height: 1.2em;
-    border-radius: 4px;
-    margin-right: 5px;
-    color: white;
-    font: bold 0.55em Arial, sans-serif;
-    vertical-align: middle;
-    text-shadow: none;
-    -webkit-text-stroke: 0;
-}
-
-#preview-chat-container .badge-mod {
-    background: #00ad57;
-}
-
-#preview-chat-container .badge-vip {
-    background: #e34b9a;
-}
-
-#preview-chat-container .badge-sub {
-    background: #9147ff;
-}
-
-#preview-chat-container .chat-message {
-    text-align: var(--text-align);
-    align-items: var(--message-align, flex-start);
-}
-
-#preview-chat-container .username,
-#preview-chat-container .message-content {
-    text-align: var(--text-align);
-}
-
-.preview-note {
-    color: #999;
-    font-size: 13px;
-    line-height: 1.5;
-    margin-top: 14px;
-}
-
 @media (max-width: 950px) {
     .settings-layout {
         grid-template-columns: 1fr;
@@ -296,5 +236,143 @@ body.settings-page {
 
     .setting-grid {
         grid-template-columns: 1fr;
+    }
+}
+
+.css-description {
+    color: #aaa;
+    font-size: 14px;
+    line-height: 1.5;
+    margin: 8px 0 16px;
+}
+
+.css-presets {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 16px;
+}
+
+.css-presets button {
+    flex: 1 1 auto;
+    min-width: 100px;
+}
+
+.css-editor {
+    display: block;
+    width: 100%;
+    min-height: 320px;
+    resize: vertical;
+    padding: 14px;
+
+    border: 1px solid #444;
+    border-radius: 8px;
+
+    background: #111;
+    color: #e6e6e6;
+
+    font-family: Consolas, "Courier New", monospace;
+    font-size: 13px;
+    line-height: 1.6;
+    tab-size: 4;
+
+    white-space: pre;
+    overflow-wrap: normal;
+    overflow-x: auto;
+}
+
+.css-editor:focus {
+    outline: none;
+    border-color: #9147ff;
+    box-shadow: 0 0 0 2px rgba(145, 71, 255, 0.2);
+}
+
+.css-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 10px;
+}
+
+#css-status {
+    min-height: 20px;
+    margin: 8px 0;
+    color: #aaa;
+    font-size: 13px;
+}
+
+.css-help {
+    margin-top: 0px;
+    padding: 16px;
+    border-radius: 10px;
+    background: rgba(255, 255, 255, 0.04);
+}
+
+.css-help h3 {
+    margin-top: 0;
+    margin-bottom: 10px;
+}
+
+.css-help dl {
+    display: grid;
+    grid-template-columns: minmax(150px, auto) 1fr;
+    margin: 0;
+    margin-bottom: 10px;
+}
+
+.css-help dt {
+    margin: 0;
+    font-family: Consolas, "Courier New", monospace;
+    color: #c5a3ff;
+    overflow-wrap: anywhere;
+    font-size: 13px;
+    line-height: 1.4;
+}
+
+.css-help dd {
+    margin: 0;
+    color: #aaa;
+    font-size: 13px;
+    line-height: 1.4;
+}
+
+.css-help p {
+    color: #aaa;
+    font-size: 13px;
+    line-height: 1.5;
+    margin-bottom: 0;
+}
+
+.css-help a {
+    color: #b58aff;
+}
+
+#preview-frame {
+    display: block;
+    width: 100%;
+    height: 100%;
+    min-height: 400px;
+
+    border: 0;
+    background: transparent;
+}
+
+#preview-stage.opaque-preview #preview-frame {
+    background: transparent;
+}
+
+
+@media (max-width: 600px) {
+    .css-help dl {
+        grid-template-columns: 1fr;
+        gap: 4px;
+    }
+
+    .css-help dd {
+        margin-bottom: 10px;
+    }
+
+    .css-presets button {
+        min-width: calc(50% - 8px);
     }
 }

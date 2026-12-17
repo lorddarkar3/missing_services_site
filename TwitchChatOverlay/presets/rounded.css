@@ -1,0 +1,21 @@
+/* Rounded bubble messages */
+
+#chat-container {
+    padding: 20px;
+}
+
+.chat-message {
+    max-width: 100%;
+    padding: 12px 16px;
+    border-radius: 14px;
+    background: rgba(35, 35, 45, 0.92);
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.25);
+}
+
+.username {
+    margin-bottom: 4px;
+}
+
+.chat-message.system-message {
+    background: rgba(80, 55, 120, 0.9);
+}

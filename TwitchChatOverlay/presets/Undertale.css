@@ -1,0 +1,87 @@
+/*
+    Chat messages based on Undertale's message box.
+    Overwrites the font setting; Remove the "Press Start 2P" and "VT323" references if you wish to use another font.
+    Also remove the @import line. (Or replace it if you know what you're doing)
+*/
+
+@import url('https://fonts.googleapis.com/css2?family=Press+Start+2P&family=VT323&display=swap');
+
+#chat-container {
+    padding: 20px 24px;
+}
+
+.chat-message {
+    max-width: 85%;
+    padding: 14px 18px 16px;
+    background: #000000;
+    border: 4px solid #ffffff;
+    border-radius: 0;
+    box-shadow: 6px 6px 0 rgba(0, 0, 0, 0.65);
+    overflow-wrap: normal;
+}
+
+.username {
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    margin-bottom: 6px;
+    font-family: "Press Start 2P", "VT323", var(--name-font-family);
+}
+
+.message-content {
+    letter-spacing: 0.02em;
+    overflow-wrap: normal;
+    font-family: "VT323", var(--main-font-family);
+}
+
+.message-content::before {
+    content: "* ";
+    color: #ffffff;
+}
+
+.badges {
+    gap: 4px;
+    margin-right: 8px;
+}
+
+.badge {
+    width: 0.9em;
+    height: 0.9em;
+    image-rendering: pixelated;
+}
+
+.chat-emote {
+    height: 1.2em;
+    max-width: 3em;
+    margin: 0 3px;
+    image-rendering: pixelated;
+}
+
+.chat-message.system-message {
+    border-color: #fde047;
+}
+
+.chat-message.system-message .username {
+    color: #fde047;
+}
+
+@keyframes message-in {
+    from {
+        opacity: 0;
+        transform: translateY(8px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes message-out {
+    from {
+        opacity: 1;
+        transform: translateY(0);
+    }
+    to {
+        opacity: 0;
+        transform: translateY(-6px);
+    }
+}

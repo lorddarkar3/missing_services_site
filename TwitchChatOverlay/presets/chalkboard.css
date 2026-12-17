@@ -1,0 +1,87 @@
+/*
+    Literally just a chalkboard.
+    Overwrites the font setting; Remove both "Fredericka the Great" references if you wish to use another font.
+    Also remove the @import line. (Or replace it if you know what you're doing)
+*/
+
+@import url('https://fonts.googleapis.com/css2?family=Fredericka+the+Great&display=swap');
+
+#chat-container {
+    padding: 24px 28px;
+    background:
+        radial-gradient(circle at 20% 20%, rgba(255, 255, 255, 0.06), transparent 45%),
+        radial-gradient(circle at 80% 75%, rgba(255, 255, 255, 0.05), transparent 50%),
+        linear-gradient(160deg, #273b31 0%, #1e2e26 100%);
+    border: 12px solid #6b4423;
+    border-radius: 6px;
+    box-shadow:
+        inset 0 0 28px rgba(0, 0, 0, 0.45),
+        0 8px 24px rgba(0, 0, 0, 0.45);
+}
+
+.chat-message {
+    max-width: 96%;
+    padding: 2px 4px;
+    /* Chalk dust softness */
+    text-shadow: 0 0 1px rgba(255, 255, 255, 0.55), 1px 1px 2px rgba(0, 0, 0, 0.3);
+}
+
+.username {
+    letter-spacing: 0.03em;
+    border-bottom: 1.5px dashed rgba(253, 230, 138, 0.45);
+    margin-bottom: 2px;
+    font-family: "Fredericka the Great", var(--name-font-family);
+}
+.message-content {
+    font-family: "Fredericka the Great", var(--main-font-family);
+}
+
+.badges {
+    gap: 4px;
+    margin-right: 6px;
+}
+
+.badge {
+    width: 0.8em;
+    height: 0.8em;
+    opacity: 0.9;
+}
+
+.chat-emote {
+    height: 1.3em;
+    max-width: 3em;
+    margin: 0 4px;
+    filter: contrast(0.95) brightness(1.05);
+}
+
+.chat-message.system-message .username {
+    color: #fca5a5;
+    border-bottom-color: rgba(252, 165, 165, 0.45);
+}
+
+/* Wipe in from left to right like handwriting */
+@keyframes message-in {
+    0% {
+        opacity: 0;
+        clip-path: inset(0 100% 0 0);
+    }
+    12% {
+        opacity: 1;
+    }
+    100% {
+        opacity: 1;
+        clip-path: inset(0 0 0 0);
+    }
+}
+
+/* Fade out like being erased */
+@keyframes message-out {
+    from {
+        opacity: 1;
+        filter: blur(0px);
+    }
+    to {
+        opacity: 0;
+        filter: blur(4px);
+    }
+}

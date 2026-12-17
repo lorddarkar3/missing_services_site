@@ -1,0 +1,91 @@
+/*
+    Comic styled chat boxes!
+    Overwrites the font setting; Remove the "Bangers" and "Comic Neue" references if you wish to use another font.
+    Also remove the @import line. (Or replace it if you know what you're doing)
+*/
+
+@import url('https://fonts.googleapis.com/css2?family=Bangers&family=Comic+Neue&display=swap');
+
+#chat-container {
+    padding: 24px 28px;
+}
+
+.chat-message {
+    position: relative;
+    max-width: 82%;
+    padding: 18px 20px 14px;
+    background: #fffdf5;
+    border: 3.5px solid #111111;
+    border-radius: 4px;
+    box-shadow: 6px 6px 0 #111111;
+    transform: rotate(-1deg);
+}
+
+.chat-message:nth-child(even) {
+    transform: rotate(0.8deg);
+}
+
+.username {
+    display: inline-flex;
+    align-items: center;
+    margin: -30px 0 6px -10px;
+    padding: 2px 12px;
+    background: #ffe135;
+    border: 3px solid #111111;
+    box-shadow: 3px 3px 0 #111111;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    font-family: "Bangers", var(--name-font-family);
+}
+
+.message-content {
+    font-weight: 700;
+    font-family: "Comic Neue", var(--main-font-family);
+}
+
+.badges {
+    gap: 4px;
+    margin-right: 6px;
+}
+
+.badge {
+    width: 0.85em;
+    height: 0.85em;
+}
+
+.chat-emote {
+    height: 1.45em;
+    max-width: 3.5em;
+    margin: 0 3px;
+}
+
+.chat-message.system-message .username {
+    background: #ff5c8a;
+    color: #ffffff;
+}
+
+@keyframes message-in {
+    0% {
+        opacity: 0;
+        transform: scale(0.75) rotate(-5deg);
+    }
+    70% {
+        opacity: 1;
+        transform: scale(1.04) rotate(1deg);
+    }
+    100% {
+        opacity: 1;
+        transform: scale(1) rotate(-1deg);
+    }
+}
+
+@keyframes message-out {
+    from {
+        opacity: 1;
+        transform: scale(1);
+    }
+    to {
+        opacity: 0;
+        transform: scale(0.8) translateX(-24px);
+    }
+}

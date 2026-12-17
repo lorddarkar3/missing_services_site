@@ -38,9 +38,10 @@
                 <input id="authorized-url" type="url"
                     placeholder="Paste an existing authorized overlay URL (optional)">
                 <small>
-                    Paste your authorized overlay URL here to preserve its Twitch token when generating new URLs.
+                    Paste your authorized overlay URL here to preserve its Twitch token and confiwhen generating new URLs.
                     <br>If you don't already have one, click "Open Overlay" in the top right to start the generation process.
                     <br>Copy the URL once authenticated.
+                    <br>This also loads any existing settings from the provided URL.
                 </small>
             </label>
 
@@ -57,6 +58,17 @@
                         <option>Arial</option>
                         <option>Georgia</option>
                         <option>Comic Sans MS</option>
+                        <option>Inter</option>
+                        <option>Montserrat</option>
+                        <option>Tahoma</option>
+                        <option>Trebuchet MS</option>
+                        <option>Times New Roman</option>
+                        <option>Garamond</option>
+                        <option>Verdana</option>
+                        <option>Courier New</option>
+                        <option>Impact</option>
+                        <option>Sans Serif</option>
+                        <option>Brush Script MT</option>
                     </select>
                 </label>
 
@@ -68,6 +80,17 @@
                         <option>Arial</option>
                         <option>Georgia</option>
                         <option>Comic Sans MS</option>
+                        <option>Inter</option>
+                        <option>Montserrat</option>
+                        <option>Tahoma</option>
+                        <option>Trebuchet MS</option>
+                        <option>Times New Roman</option>
+                        <option>Garamond</option>
+                        <option>Verdana</option>
+                        <option>Courier New</option>
+                        <option>Impact</option>
+                        <option>Sans Serif</option>
+                        <option>Brush Script MT</option>
                     </select>
                 </label>
 
@@ -83,12 +106,12 @@
 
                 <label>
                     Message color
-                    <input id="fontColor" type="color">
+                    <input id="fontColor" type="color" alpha>
                 </label>
 
                 <label>
                     Username color
-                    <input id="nameColor" type="color">
+                    <input id="nameColor" type="color" alpha>
                 </label>
             </div>
             
@@ -105,7 +128,7 @@
             <div class="setting-grid">
                 <label>
                     Outline color
-                    <input id="outlineColor" type="color">
+                    <input id="outlineColor" type="color" alpha>
                 </label>
 
                 <label>
@@ -183,6 +206,7 @@
             <hr>
 
             <h2>Overlay URL</h2>
+            <small id="safe-status">This URL is safe for sharing and only contains configuration data.</small>
 
             <div class="url-output">
                 <textarea id="generated-url" readonly
@@ -220,15 +244,103 @@
             </div>
 
             <div id="preview-stage">
-                <div id="preview-chat-container"></div>
+                <iframe
+                    id="preview-frame"
+                    title="Chat Overlay Preview"
+                    sandbox="allow-same-origin"
+                ></iframe>
             </div>
 
-            <p class="preview-note">
-                Preview messages are examples. Twitch authentication is not required
-                to customize the appearance.
+            <hr>
+
+            <h2>Custom CSS</h2>
+
+            <p class="css-description">
+                Advanced customization for the appearance of your chat using CSS. CSS is separate from your generated URL.
+                Copy your CSS and paste it into <strong>OBS → Browser Source → Properties → Custom CSS</strong>.
             </p>
 
+            <div class="css-presets">
+                <button type="button" class="secondary" data-preset="chalkboard">Chalkboard</button>
+                <button type="button" class="secondary" data-preset="comic">Comic Book</button>
+                <button type="button" class="secondary" data-preset="dramatized">Dramatized</button>
+                <button type="button" class="secondary" data-preset="notebook">Notebook</button>
+                <button type="button" class="secondary" data-preset="one-line">One-Line</button>
+                <button type="button" class="secondary" data-preset="purplestars">Purple Stars</button>
+                <button type="button" class="secondary" data-preset="rounded">Rounded</button>
+                <button type="button" class="secondary" data-preset="stickynotes">Sticky Notes</button>
+                <button type="button" class="secondary" data-preset="Terminal">Terminal</button>
+                <button type="button" class="secondary" data-preset="ticket">Ticket</button>
+                <button type="button" class="secondary" data-preset="Undertale">Undertale</button>
+            </div>
+
+            <textarea
+                id="custom-css"
+                class="css-editor"
+                spellcheck="false"
+                placeholder="/* Write your custom CSS here. */"
+            ></textarea>
+
+            <div class="css-actions">
+                <button type="button" id="copy-css-button">
+                    Copy CSS
+                </button>
+                <button type="button" id="clear-css-button" class="secondary">
+                    Clear CSS
+                </button>
+            </div>
+
+            <p id="css-status" aria-live="polite"></p>
+
+            <div class="css-help">
+                <h3>Available Selectors</h3>
+
+                <dl>
+                    <dt><code>#chat-container</code></dt>
+                    <dd>The overall chat layout and positioning.</dd>
+
+                    <dt><code>.chat-message</code></dt>
+                    <dd>The wrapper around an individual chat message.*</dd>
+
+                    <dt><code>.username</code></dt>
+                    <dd>The chatter's username.*</dd>
+
+                    <dt><code>.message-content</code></dt>
+                    <dd>The actual message text and emotes.*</dd>
+
+                    <dt><code>.badges</code></dt>
+                    <dd>The container holding Twitch badges.*</dd>
+
+                    <dt><code>.badge</code></dt>
+                    <dd>An individual Twitch badge.*</dd>
+
+                    <dt><code>.chat-emote</code></dt>
+                    <dd>An emote image inside a message.*</dd>
+
+                    <dt><code>.system-message</code></dt>
+                    <dd>System notifications, such as the connection message.*</dd>
+                </dl>
+                <h3>Available Properties</h3>
+
+                <dl>
+                    <dt><code>--latest-user-color</code></dt>
+                    <dd>The most recent message's user color.</dd>
+
+                    <dt><code>--user-color</code></dt>
+                    <dd>The current users color. Only works with starred * Selectors!</dd>
+                </dl>
+
+                <p>
+                    Need more control?
+                    <a href="style.css" target="_blank" rel="noopener noreferrer">
+                        View the stylesheet directly
+                    </a>
+                </p>
+            </div>
+
         </section>
+
+        <small>Want to make suggestions or request features? <a href="https://discord.gg/7r53Paz" target="_blank" rel="noopener noreferrer">Join the Discord!</a></small>
 
     </main>
 

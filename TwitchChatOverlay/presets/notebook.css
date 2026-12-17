@@ -1,0 +1,75 @@
+/*
+    Class is in session, take your notes!
+    Overwrites the font setting; Remove both "Caveat" references if you wish to use another font.
+    Also remove the @import line. (Or replace it if you know what you're doing)
+*/
+
+@import url('https://fonts.googleapis.com/css2?family=Caveat&display=swap');
+
+#chat-container {
+    padding: 20px 24px 20px 56px;
+    background:
+        /* Red vertical margin line */
+        linear-gradient(90deg, transparent 42px, rgba(239, 68, 68, 0.55) 42px, rgba(239, 68, 68, 0.55) 44px, transparent 44px),
+        /* Blue horizontal ruled lines */
+        repeating-linear-gradient(
+            180deg,
+            transparent 0px,
+            transparent 31px,
+            rgba(59, 130, 246, 0.25) 31px,
+            rgba(59, 130, 246, 0.25) 32px
+        ),
+        #fdfaf2;
+    border-radius: 4px;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.3);
+}
+
+.chat-message {
+    max-width: 98%;
+    padding: 2px 0;
+}
+
+.message-content {
+    font-family: "Caveat", var(--main-font-family);
+}
+
+.username {
+    font-family: "Caveat", var(--name-font-family);
+    font-weight: 700;
+}
+
+.username::after {
+    content: ":";
+    margin-left: 2px;
+}
+
+.badges {
+    gap: 4px;
+    margin-right: 6px;
+}
+
+.badge {
+    width: 0.75em;
+    height: 0.75em;
+}
+
+@keyframes message-in {
+    from {
+        opacity: 0;
+        clip-path: inset(0 100% 0 0);
+    }
+    to {
+        opacity: 1;
+        clip-path: inset(0 0 0 0);
+    }
+}
+
+@keyframes message-out {
+    from {
+        opacity: 1;
+    }
+    to {
+        opacity: 0;
+        transform: translateX(-16px);
+    }
+}

@@ -1,0 +1,14 @@
+/* Username and message on the same line */
+
+.chat-message {
+    display: block;
+}
+
+.username {
+    display: inline;
+    margin-right: 0.35em;
+}
+
+.message-content {
+    display: inline;
+}
