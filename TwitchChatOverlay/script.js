@@ -6,7 +6,6 @@
 const CONFIG = {
     CLIENT_ID: "w0i2n7ljxigpchma04l0p3cxsj6n4x",
 
-    // Must exactly match your registered Twitch redirect URL.
     REDIRECT_URI: window.location.origin + window.location.pathname,
 
     MESSAGE_DURATION: 15000,
@@ -147,18 +146,6 @@ function getStateFromURL() {
 }
 
 function authorizeTwitch() {
-
-    if (
-        !CONFIG.CLIENT_ID ||
-        CONFIG.CLIENT_ID === "YOUR_TWITCH_CLIENT_ID"
-    ) {
-
-        loginStatus.textContent =
-            "Please configure your Twitch Client ID.";
-
-        return;
-    }
-
     // Generate a unique authentication nonce.
     const nonce = crypto.randomUUID();
 
