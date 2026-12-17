@@ -96,6 +96,10 @@ CONFIG.BLOCKED_USERS = (overlaySettings.blockedUsers || "")
     .filter(Boolean);
 
 CONFIG.HIDE_BOTS = overlaySettings.hideBots === true;
+CONFIG.BLOCKED_PREFIXES = (overlaySettings.blockedPrefixes || "")
+    .split(",")
+    .map(prefix => prefix.trim())
+    .filter(Boolean);
 CONFIG.CHANNEL = overlaySettings.channel;
 
 const SCOPES = [
@@ -450,6 +454,17 @@ function shouldHideChatter(data) {
     if (
         CONFIG.HIDE_BOTS &&
         BOT_USERS.has(username)
+    ) {
+        return true;
+    }
+
+    // Block messages beginning with configured prefixes.
+    const message = data.message?.text || "";
+
+    if (
+        CONFIG.BLOCKED_PREFIXES.some(prefix =>
+            message.startsWith(prefix)
+        )
     ) {
         return true;
     }

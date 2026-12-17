@@ -19,6 +19,7 @@
         channel: "",
         blockedUsers: "",
         hideBots: false,
+        blockedPrefixes: "!",
     };
 
     function read(search = window.location.search) {

@@ -162,14 +162,19 @@
                 Hide Commonly Used Bots
             </label>
 
-            <div class="setting-group">
-                <label for="blockedUsers">Hidden Users</label>
+            <label for="blockedUsers">Hidden Users</label>
 
-                <input
-                    type="text"
-                    id="blockedUsers"
-                    placeholder="nightbot, exampleuser, anotheruser"
-                />
+            <input type="text" id="blockedUsers" placeholder="nightbot, exampleuser, anotheruser"/>
+
+            <div>
+                <label for="blockedPrefixes">Blocked Prefixes</label>
+
+                <input type="text" id="blockedPrefixes" placeholder="!, ?, /"/>
+
+                <small>
+                    Hide messages beginning with these prefixes.
+                    Separate multiple prefixes with commas.
+                </small>
             </div>
 
             <hr>
